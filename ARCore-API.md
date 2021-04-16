@@ -1,4 +1,4 @@
-As of 4/15/2021, here's the AR Core API/functionality with examples:
+As of 4/16/2021, here's the AR Core API/functionality with examples:
 
 A server running at `http://172.30.8.231:11111/` is configured to interact with the `https://dv.dev-aws.qdr.org/` Dataverse server.
 
@@ -73,9 +73,13 @@ Reponses:
 
 These should follow the Hypothesis format for annotations but the structure differs slightly since these haven't been submitted to Hypothesis so there's no update date, no group, etc. (See [one of our test files from Hypothesis](https://dv.dev-aws.qdr.org/file.xhtml?persistentId=doi:10.5072/FK2TGWZ7L/Q8CZY3) for comparison.)
 
-At present, they only use a TextQuoteSelector, as I'm working on other types to add.
+At present, they use a TextQuoteSelector, and A TextPositionSelector. (If we want others, let me know.)
 
-Text quote selectors should have 32 chars from before and after the comment anchor, the exact text of the anchor, and the text in the comment. Overlapping comments should be handled correctly. (Paragraph boundaries are shown as \n\n - have to verify this is valid.)
+Text quote selectors should have 32 chars from before and after the comment anchor, the exact text of the anchor, and the text in the comment. 
+
+Text position selectors just have the start and end offsets in the doc text represented as a string.
+
+Overlapping comments should be handled correctly. (Paragraph boundaries are shown as \n\n - have to verify this is valid.)
 
 <pre>
 [
@@ -89,6 +93,11 @@ Text quote selectors should have 32 chars from before and after the comment anch
             "exact": "data",
             "prefix": "\nThis is a test file about some ",
             "suffix": ".\n\n\n\nOne could have a much more "
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 50,
+            "end": 54
           }
         ]
       }
@@ -111,6 +120,11 @@ Text quote selectors should have 32 chars from before and after the comment anch
             "exact": "more complex test file than ",
             "prefix": " data.\n\n\n\nOne could have a much ",
             "suffix": "this.\n\nHowever, this one will do"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 81,
+            "end": 109
           }
         ]
       }
@@ -133,6 +147,11 @@ Text quote selectors should have 32 chars from before and after the comment anch
             "exact": "than this",
             "prefix": "e a much more complex test file ",
             "suffix": ".\n\nHowever, this one will do for"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 104,
+            "end": 113
           }
         ]
       }
@@ -146,4 +165,17 @@ Text quote selectors should have 32 chars from before and after the comment anch
     }
   }
 ]
+</pre>
+
+These examples come from a test file at https://dv.dev-aws.qdr.org/file.xhtml?persistentId=doi:10.33564/FK2VCFQWP/I9YXOU&version=DRAFT
+
+which results in a document string:
+
+<pre>
+A Sample Document
+
+This is a test file about some data .
+ 
+One could have a much more complex test file than  this .
+However, this one will do for now. Exceptt it would be nice to know about this case.
 </pre>
