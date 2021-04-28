@@ -3,7 +3,7 @@ As of 4/16/2021, here's the AR Core API/functionality with examples:
 A server running at `http://172.30.8.231:11111/` is configured to interact with the `https://dv.dev-aws.qdr.org/` Dataverse server.
 
 
-### Parse a Word document to create a PDF version and extract all comments as json ~annotations.
+### Parse a Word document (.docx only) or a PDF with 'Highlight' -style comments to create a PDF version w/o comments to and extract all comments as json ~annotations.
 
 `PUT /api/documents/<id>`
 
